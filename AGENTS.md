@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI calls go straight to Google's Gemini API with the GEMINI_API_KEY secret (user's explicit choice), from src/lib/gemini.server.ts only.
+- Embeddings: gemini-embedding-001 at 768 dims (text-embedding-004 is retired); flats.embedding and match_flats() are vector(768), so change all together.
+- Chat model: gemini-3.5-flash-lite (gemini-2.5-flash is closed to new keys; lite keeps voice latency ~1s).
+- The flats table is auto-seeded from src/lib/flats.server.ts on first request when empty; seed data is deterministic.
